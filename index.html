@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CapProspect" />
+  <title>Prospection Agence CapCar Châtillon-sur-Loire</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Agence CapCar</div>
+      <h1>Prospects</h1>
+    </div>
+    <button id="refreshBtn" class="icon-btn" aria-label="Actualiser" title="Actualiser">↻</button>
+  </header>
+
+  <main>
+    <section id="setupCard" class="card setup hidden">
+      <h2>Connexion à la base partagée</h2>
+      <p>Utilise la même URL Apps Script et la même clé secrète que l’extension PC.</p>
+      <label>URL Apps Script <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" /></label>
+      <label>Clé secrète <input id="apiSecretInput" type="password" placeholder="Clé de l’agence" /></label>
+      <div class="row">
+        <button id="testBtn" class="secondary">Tester</button>
+        <button id="saveSettingsBtn" class="primary">Enregistrer</button>
+      </div>
+      <div id="setupStatus" class="status"></div>
+    </section>
+
+    <section class="toolbar card">
+      <input id="searchInput" class="search" type="search" placeholder="Véhicule, ville, téléphone, note…" autocomplete="off" />
+      <div class="filters">
+        <select id="agentFilter"><option value="">Tous les agents</option></select>
+        <select id="statusFilter">
+          <option value="">Tous les statuts</option>
+          <option>À contacter</option>
+          <option>Contacté</option>
+          <option>À relancer</option>
+          <option>Intéressé</option>
+          <option>Mandat signé</option>
+          <option>Refus</option>
+        </select>
+      </div>
+      <label class="toggle"><input id="followupOnly" type="checkbox" /> Relances dues uniquement</label>
+    </section>
+
+    <section class="summary" aria-live="polite">
+      <span id="resultCount">0 prospect</span>
+      <button id="settingsBtn" class="link-btn">Paramètres</button>
+    </section>
+
+    <section id="loading" class="empty hidden">Chargement…</section>
+    <section id="errorBox" class="error hidden"></section>
+    <section id="prospectList" class="list"></section>
+    <section id="emptyBox" class="empty hidden">Aucun prospect trouvé.</section>
+  </main>
+
+  <dialog id="detailDialog">
+    <form method="dialog" class="detail-card">
+      <div class="dialog-head">
+        <div>
+          <div id="detailAgent" class="pill"></div>
+          <h2 id="detailVehicle"></h2>
+          <p id="detailLocation" class="muted"></p>
+        </div>
+        <button class="close-btn" value="close" aria-label="Fermer">×</button>
+      </div>
+
+      <div class="detail-grid">
+        <div><span>Statut</span><strong id="detailStatus"></strong></div>
+        <div><span>Contact</span><strong id="detailContact"></strong></div>
+        <div><span>Relance</span><strong id="detailFollowup"></strong></div>
+        <div><span>Kronos</span><strong id="detailKronos"></strong></div>
+      </div>
+
+      <section class="detail-section">
+        <h3>Notes</h3>
+        <p id="detailNotes" class="prewrap"></p>
+      </section>
+      <section class="detail-section">
+        <h3>Dernier message</h3>
+        <p id="detailMessage" class="prewrap"></p>
+      </section>
+
+      <div class="actions">
+        <a id="callBtn" class="action primary" href="#">Appeler</a>
+        <a id="lbcBtn" class="action secondary" href="#" target="_blank" rel="noopener">Annonce LBC</a>
+        <a id="kronosBtn" class="action secondary hidden" href="#" target="_blank" rel="noopener">Ouvrir Kronos</a>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
